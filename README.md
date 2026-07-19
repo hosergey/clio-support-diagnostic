@@ -10,7 +10,8 @@ This project demonstrates how a support specialist can use API tooling to diagno
 
 The work was done in three phases. First, getting hands-on with Clio's API and understanding how data is structured. Second, simulating real customer support tickets end to end. Third, intentionally breaking things to understand and document common error patterns.
 
----
+---<img width="2438" height="1364" alt="china" src="https://github.com/user-attachments/assets/2c99b31f-bbb2-405f-8fc2-49b1dc2209f6" />
+
 
 ## The Setup
 
