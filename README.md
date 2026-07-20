@@ -1,24 +1,15 @@
 # Clio Support Diagnostic Tool
 
-A hands-on API diagnostic project built on Clio's REST API, simulating real customer support scenarios that a technical support specialist would encounter at a legal tech company.
+This project was built to demonstrate technical proficiency with Clio's REST API through hands-on exploration, real integration testing, and the development of a live diagnostic tool — built specifically around common customer support scenarios a Clio support specialist would encounter.
+
+The work covers three areas: API exploration using Postman, end-to-end simulation of real support tickets involving QuickBooks and Google Calendar integrations, and **a deployed [web tool](https://clio-diagnostic-client.vercel.app/) that allows any Clio user to diagnose billing sync issues in real time.**
+
+**Frontend repo:** https://github.com/hosergey/clio-diagnostic-client  
+**Backend repo:** https://github.com/hosergey/clio-diagnostic-backend  
 
 ---
 
-**Live tool:** https://clio-diagnostic-client.vercel.app/
-
-**Repos:**
-- Frontend — https://github.com/hosergey/clio-diagnostic-client
-- Backend — https://github.com/hosergey/clio-diagnostic-backend
-
----
-
-## Overview
-
-This project demonstrates how a support specialist can use API tooling to diagnose integration issues at the source — rather than navigating through multiple UIs or escalating unnecessarily.
-
-The work was done in three phases. First, getting hands-on with Clio's API and understanding how data is structured. Second, simulating real customer support tickets end to end. Third, intentionally breaking things to understand and document common error patterns.
-
-The project also includes a live billing diagnostic tool — a React frontend backed by an Express server — that allows any Clio user to paste their API token and a bill ID to instantly diagnose whether that bill will sync to QuickBooks and why.
+Everything below documents the full build process, API work, support scenarios, and error handling.
 
 ---
 
@@ -30,14 +21,11 @@ A developer sandbox was created in Clio with realistic law firm data to work wit
 **The client:** James Miller  
 <img width="2304" height="428" alt="image" src="https://github.com/user-attachments/assets/902ddc61-9a0b-4dbd-9dac-295be766fdbb" />
 
-
 **The matter:** Miller v. Pacific Insurance Co. — a personal injury claim
 <img width="2303" height="306" alt="image" src="https://github.com/user-attachments/assets/1745c81b-d386-4f36-aa9f-4df8f0a44644" />
 
-
 **Billing:** Two time entries totalling 3.5 hours, generating two invoices
 <img width="2304" height="403" alt="image" src="https://github.com/user-attachments/assets/deca98aa-4a9b-4387-a087-5fe1b48d6fcb" />
-
 
 **Integrations connected:** QuickBooks Online, Google Calendar  
 
@@ -73,7 +61,6 @@ contact_id       = 22056222
 <img width="1636" height="438" alt="image" src="https://github.com/user-attachments/assets/af191e3d-957e-44b8-9751-3363eaf54616" />
 <img width="280" alt="image" src="https://github.com/user-attachments/assets/be87fc09-0cef-44ee-9598-b96f90c9c41b" />
 
-
 ---
 
 **GET All Matters**
@@ -84,7 +71,6 @@ GET {{base_url}}/matters.json
 
 Response:
 <img width="1637" height="386" alt="image" src="https://github.com/user-attachments/assets/b941a021-d401-49c6-8ebb-ac366350b2ae" />
-
 
 Confirmed the Miller matter exists in Clio and is in active status.
 
@@ -99,7 +85,6 @@ GET {{base_url}}/contacts.json
 Response:
 <img width="1628" height="582" alt="image" src="https://github.com/user-attachments/assets/256a6ecb-314c-4161-b47f-1e4bdbe77885" />
 
-
 Confirmed both James Miller and Harrison & Cole LLP are correctly stored as contacts.
 
 ---
@@ -112,7 +97,6 @@ GET {{base_url}}/bills.json
 
 Response:
 <img width="1636" height="543" alt="image" src="https://github.com/user-attachments/assets/d8d6025e-ec7f-4af9-ba89-796666af24ef" />
-
 
 Retrieved an overview of all billing records showing both invoices and their current states.
 
@@ -127,7 +111,6 @@ GET {{base_url}}/bills/{{bill_id_approved}}.json
 Response:
 <img width="1639" height="381" alt="image" src="https://github.com/user-attachments/assets/341324df-ab21-4a84-8f37-b9375d8319f4" />
 
-
 Pulled a specific invoice by ID to inspect its state and details.
 
 ---
@@ -140,7 +123,6 @@ GET {{base_url}}/activities.json?type=TimeEntry
 
 Response:
 <img width="1636" height="557" alt="image" src="https://github.com/user-attachments/assets/096ba9de-faf1-4f3d-9a2e-ea63d13a8f16" />
-
 
 Confirmed both time entries are correctly recorded against the matter — 2.5 hours of legal research and 1 hour of client consultation.
 
@@ -170,7 +152,6 @@ GET {{base_url}}/bills/{{bill_id_draft}}.json    → 200 OK — state: draft
   <img src="https://github.com/user-attachments/assets/c3a8947e-3f2f-4aff-a172-275da65e053e" width="350" />
   <img src="https://github.com/user-attachments/assets/b385fce4-3457-4ed0-956d-8aa689aca004" width="350" />
 </p>
-
 
 The answer is immediate. Bill #1 is approved and synced. Bill #2 is in draft state.
 
@@ -234,7 +215,6 @@ POST {{base_url}}/contacts.json
 Response:
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/65cf72ec-2bb2-4d70-b919-6536f647d183" />
 
-
 In a real support context this happens when a third-party integration sends incomplete contact data — for example a web intake form that isn't mapping all required fields. The fix is to check the field mapping in the integration settings and ensure first or last name is being passed through correctly.
 
 ---
@@ -246,9 +226,7 @@ GET {{base_url}}/matters/999999999.json
 ```
 
 Response:
-
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/7e2651c1-b96f-4e77-88e9-8f83672d4964" />
-
 
 In a real support context this happens when an integration references a matter that was deleted or when old IDs are being used after a data migration. The fix is to verify the matter still exists in Clio — check the recovery bin if it was recently deleted — and update the integration to reference the correct ID.
 
@@ -269,7 +247,6 @@ Response:
 ```
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/3c54d8fc-e5e7-4f6c-90f6-665974f6a442" />
-
 
 In a real support context this usually happens after an integration update that introduced a formatting bug. The integration appears to be working but requests are silently failing. The fix is to check the integration provider's release notes for recent changes and report the issue to them directly.
 
