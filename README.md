@@ -4,14 +4,23 @@ A hands-on API diagnostic project built on Clio's REST API, simulating real cust
 
 ---
 
+**Live tool:** https://clio-diagnostic-client.vercel.app/
+
+**Repos:**
+- Frontend — https://github.com/hosergey/clio-diagnostic-client
+- Backend — https://github.com/hosergey/clio-diagnostic-backend
+
+---
+
 ## Overview
 
 This project demonstrates how a support specialist can use API tooling to diagnose integration issues at the source — rather than navigating through multiple UIs or escalating unnecessarily.
 
 The work was done in three phases. First, getting hands-on with Clio's API and understanding how data is structured. Second, simulating real customer support tickets end to end. Third, intentionally breaking things to understand and document common error patterns.
 
----
+The project also includes a live billing diagnostic tool — a React frontend backed by an Express server — that allows any Clio user to paste their API token and a bill ID to instantly diagnose whether that bill will sync to QuickBooks and why.
 
+---
 
 ## The Setup
 
@@ -43,6 +52,8 @@ Two invoices were created intentionally in different states — one approved, on
 - QuickBooks Online — accounting integration (trial account)
 - Google Calendar — scheduling integration
 - Clio REST API v4
+- React — frontend diagnostic tool
+- Express — backend API proxy
 
 ---
 
@@ -135,7 +146,6 @@ Confirmed both time entries are correctly recorded against the matter — 2.5 ho
 
 ---
 
-
 ## Phase 2 — Support Scenarios
 
 With a solid understanding of the API, two real customer support tickets were simulated from complaint to resolution.
@@ -207,7 +217,6 @@ Settings → Contact and Calendar Sync → enable calendar sync. The court date 
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/d08a233e-54b5-41cf-b96f-73f434766aab" />
 
-
 ---
 
 ## Phase 3 — Error Scenarios
@@ -220,16 +229,13 @@ After the support scenarios, a series of intentional errors were triggered to un
 
 ```
 POST {{base_url}}/contacts.json
-
 ```
-
 
 Response:
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/65cf72ec-2bb2-4d70-b919-6536f647d183" />
 
 
 In a real support context this happens when a third-party integration sends incomplete contact data — for example a web intake form that isn't mapping all required fields. The fix is to check the field mapping in the integration settings and ensure first or last name is being passed through correctly.
-
 
 ---
 
@@ -254,8 +260,6 @@ In a real support context this happens when an integration references a matter t
 POST {{base_url}}/contacts.json
 Body: { "data": { "first_name": "Test", "last_name": "User"   ← missing closing brackets
 ```
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/354896fe-ba53-472b-ae07-1ba2b664f7a9" />
-
 
 Response:
 ```json
@@ -268,6 +272,20 @@ Response:
 
 
 In a real support context this usually happens after an integration update that introduced a formatting bug. The integration appears to be working but requests are silently failing. The fix is to check the integration provider's release notes for recent changes and report the issue to them directly.
+
+---
+
+## Phase 4 — Live Diagnostic Tool
+
+The Postman work above informed the build of a live web-based diagnostic tool that replicates the QuickBooks bill sync scenario in a usable interface.
+
+**How it works:**
+
+Any Clio user can paste their API access token and a bill ID into the tool. The tool hits the Clio API through a secure Express backend, fetches the bill state, matter details, contacts, and time entries, and returns a clear verdict — whether the bill will sync to QuickBooks and why.
+
+This was built specifically with Clio's high-volume billing cycles in mind. During payment week when support tickets spike, a tool like this lets a support rep diagnose a missing invoice in seconds without logging into QuickBooks at all.
+
+**Try it:** https://clio-diagnostic-client.vercel.app/
 
 ---
 
